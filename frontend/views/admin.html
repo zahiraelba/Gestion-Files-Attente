@@ -1,55 +1,231 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Attendo – Administration</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendo – Administration</title>
+
+    <!-- Police -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Fichier CSS -->
+    <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
-<nav class="side" aria-label="Navigation">
-  <div class="logo">Attendo</div>
-  <button class="on">Tableau de bord</button>
-  <button>Files d’attente</button>
-  <button>Guichets</button>
-  <button>Agents</button>
-  <button>Statistiques</button>
-  <button>Paramètres</button>
-  <div class="user"><b>Administrateur</b><br>Agence Guéliz</div>
-</nav>
-<main>
-  <header>
-    <div>
-      <h1>Tableau de bord</h1>
-      <p class="sub" id="clock"></p>
+
+    <div class="app">
+
+        <!-- Barre supérieure -->
+        <div class="top">
+
+            <div class="brand">
+
+                <div class="mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 13 8 3l5 10M5 9.5h6"
+                            stroke="#fff"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <div>
+                    <b>Attendo</b>
+                    <small>Gestion des files d’attente</small>
+                </div>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="side" aria-label="Navigation">
+
+                <button class="on" aria-current="page">
+                    Tableau de bord
+                </button>
+
+                <button>Files d’attente</button>
+                <button>Guichets</button>
+                <button>Agents</button>
+                <button>Statistiques</button>
+                <button>Paramètres</button>
+
+            </nav>
+
+            <!-- Administrateur -->
+            <div class="user">
+
+                <div>
+                    <b>Administrateur</b>
+                    Agence Guéliz
+                </div>
+
+                <span class="av">AD</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- En-tête -->
+        <header>
+
+            <div class="ttl">
+
+                <span class="round" aria-hidden="true">
+
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M12 7H2m4-4L2 7l4 4"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+
+                </span>
+
+                <div>
+                    <h1>Tableau de bord</h1>
+                    <p class="sub" id="clock"></p>
+                </div>
+
+            </div>
+
+            <div class="tools">
+
+                <button class="btn ghost" id="theme">
+                    Mode sombre
+                </button>
+
+                <button class="btn" id="add">
+                    + Nouveau ticket
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Cartes statistiques -->
+        <section class="cards">
+
+            <div id="kpis"></div>
+
+            <!-- Graphique -->
+            <article class="card chartcard">
+
+                <div class="ch">
+                    <span>Tickets servis par heure</span>
+                </div>
+
+                <div id="chart"></div>
+
+            </article>
+
+            <!-- Services -->
+            <article class="card svccard">
+
+                <div class="ch">
+                    <span>En attente par service</span>
+                </div>
+
+                <div class="svc" id="svc"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Filtres -->
+        <div class="filters">
+
+            <span>
+                Filtres actifs
+                <span class="badge" id="fcount">0</span>
+            </span>
+
+            <select id="svcSel" aria-label="Service">
+
+            </select>
+
+        </div>
+
+
+        <!-- Partie inférieure -->
+        <section class="bottom">
+
+            <!-- File d'attente -->
+            <div class="queue">
+
+                <div class="qh">
+
+                    <span>File d’attente en cours</span>
+
+                    <div class="tabs" id="tabs">
+
+                        <button class="on" data-f="all">
+                            Tous
+                        </button>
+
+                        <button data-f="late">
+                            Priorité
+                        </button>
+
+                        <button data-f="new">
+                            Récents
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tableau des tickets -->
+                <div class="scroll">
+
+                    <table>
+                        <tbody id="rows"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Détails des guichets -->
+            <div class="detail">
+
+                <div class="dh" id="dHead"></div>
+
+                <!-- Guichets -->
+                <div class="tiles" id="board"></div>
+
+                <!-- Statistiques et bouton -->
+                <div class="dfoot">
+
+                    <div class="stats" id="stats"></div>
+
+                    <button class="btn white" id="call">
+                        Appeler le ticket
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </div>
-    <div class="tools">
-      <select id="svcSel" aria-label="Service"></select>
-      <button class="btn" id="add">Nouveau ticket</button>
-      <button class="btn ghost" id="theme">Mode sombre</button>
-    </div>
-  </header>
 
-  <h2>Guichets</h2>
-  <section class="board" id="board"></section>
 
-  <section class="kpis" id="kpis"></section>
+    <!-- Fichier JavaScript -->
+    <script src="../js/admin.js" defer></script>
 
-  <div class="cols">
-    <section class="panel">
-      <h2>File d’attente en cours</h2>
-      <div class="scroll"><table><thead><tr><th>Ticket</th><th>Service</th><th>Attente</th><th>Statut</th></tr></thead><tbody id="rows"></tbody></table></div>
-    </section>
-    <section class="panel">
-      <h2>Tickets servis par heure</h2>
-      <div id="chart"></div>
-      <h2 style="margin-top:20px">En attente par service</h2>
-      <div class="svc" id="svc"></div>
-    </section>
-  </div>
-</main>
-
-<script src="../js/admin.js"></script>
 </body>
 </html>
