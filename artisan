@@ -1,0 +1,49 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Lanceur de compatibilité pour démarrer le serveur Node.js Attendo Médical
+ * via `php artisan serve` (équivalent de `npm start`).
+ */
+
+$command = $argv[1] ?? 'serve';
+if ($command !== 'serve') {
+    fwrite(STDERR, "Commande non supportee : {$command}\nUtilisez : php artisan serve [--port=3000]\n");
+    exit(1);
+}
+
+$port = getenv('PORT') ?: '3000';
+$openBrowser = false;
+foreach (array_slice($argv, 2) as $arg) {
+    if (preg_match('/^--port=(\d+)$/', $arg, $m)) {
+        $port = $m[1];
+    } elseif ($arg === '--open') {
+        $openBrowser = true;
+    }
+}
+
+$serverScript = __DIR__ . DIRECTORY_SEPARATOR . 'backend' . DIRECTORY_SEPARATOR . 'server.js';
+if (!is_file($serverScript)) {
+    fwrite(STDERR, "Fichier introuvable : {$serverScript}\n");
+    exit(1);
+}
+
+if ($openBrowser && PHP_OS_FAMILY === 'Windows') {
+    pclose(popen('start "" "http://127.0.0.1:' . $port . '/"', 'r'));
+}
+
+putenv("PORT={$port}");
+$cmd = 'node ' . escapeshellarg($serverScript);
+$descriptors = [
+    0 => STDIN,
+    1 => STDOUT,
+    2 => STDERR,
+];
+
+$process = proc_open($cmd, $descriptors, $pipes, __DIR__);
+if (!is_resource($process)) {
+    fwrite(STDERR, "Impossible de lancer Node.js. Verifiez que Node.js est installe.\n");
+    exit(1);
+}
+
+$exitCode = proc_close($process);
+exit($exitCode);

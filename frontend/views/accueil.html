@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendo Médical – Poste Agent d'Accueil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <b id="accClinicName">Attendo Médical</b>
+                <small id="accClinicSub">Guichet d'Accueil · Enregistrement & Triage</small>
+            </div>
+        </div>
+
+        <nav class="side" aria-label="Navigation accueil" id="accTabs">
+            <button class="on" data-tab="register">Accueil & File générale</button>
+            <button data-tab="rdv">Rendez-vous & Check-in</button>
+            <button data-tab="rooms">État des salles</button>
+        </nav>
+
+        <div class="user">
+            <div>
+                <b id="accUserName">Agent d'Accueil</b>
+                <span id="accUserRole">Réception & Orientation</span>
+            </div>
+            <span class="av" id="accUserAv">AC</span>
+        </div>
+    </div>
+
+    <div class="portal-bar">
+        <a class="portal-link" href="/">Borne Patient & RDV</a>
+        <a class="portal-link" href="/views/visiteur.html">Espace Visiteur</a>
+        <a class="portal-link active" href="/views/accueil.html">Agent d'Accueil</a>
+        <a class="portal-link" href="/views/display.html">Écran Salle d'Attente</a>
+        <a class="portal-link" href="/views/agent.html">Espace Médecin</a>
+        <a class="portal-link" href="/views/admin.html">Administration</a>
+        <a class="portal-link" href="/views/login.html" id="authLink">Connexion</a>
+    </div>
+
+    <header>
+        <div class="ttl">
+            <span class="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <div>
+                <h1>Poste Agent d'Accueil</h1>
+                <p class="sub" id="clock"></p>
+            </div>
+        </div>
+
+        <div class="tools">
+            <button class="btn ghost" id="themeBtn">Mode sombre</button>
+            <button class="btn ghost" id="accNewRdvBtn">+ Planifier RDV</button>
+            <button class="btn" id="accCallNextBtn">Appeler le suivant</button>
+        </div>
+    </header>
+
+    <div class="split-grid">
+        <!-- Colonne gauche -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- Onglet 1 : Enregistrement & File générale -->
+            <div id="tab-register" style="display:flex; flex-direction:column; gap:20px;">
+                <section class="card">
+                    <div class="ch">
+                        <span>Enregistrer l'arrivée d'un patient (File générale)</span>
+                        <span class="tag violet">Guichet d'accueil</span>
+                    </div>
+
+                    <form id="accWalkinForm" class="form-grid">
+                        <div class="form-row-2">
+                            <div class="field">
+                                <label for="accPatientName">Nom complet du patient *</label>
+                                <input type="text" id="accPatientName" placeholder="Ex : Rachida El Fassi" required>
+                            </div>
+                            <div class="field">
+                                <label for="accPhone">Téléphone</label>
+                                <input type="tel" id="accPhone" placeholder="0661-000000">
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="field">
+                                <label for="accService">Orientation</label>
+                                <select id="accService"></select>
+                            </div>
+                            <div class="field">
+                                <label for="accPriority">Priorité d'accueil</label>
+                                <select id="accPriority">
+                                    <option value="normal">Standard</option>
+                                    <option value="prioritaire">Prioritaire (Âgé / Enceinte / PMR)</option>
+                                    <option value="urgent">Urgence</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="accMotif">Motif / Remarque accueil</label>
+                            <input type="text" id="accMotif" placeholder="Ex : Consultation générale, remise résultats...">
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div id="accLastTicketHint" style="font-size:12.5px; color:var(--muted);"></div>
+                            <button type="submit" class="btn">Délivrer le ticket</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="data-table-wrap">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <strong style="font-size:15px;">File d'attente générale (Triage accueil)</strong>
+                            <span class="tag violet" id="accQueueCount" style="margin-left:8px;">0</span>
+                        </div>
+                        <input type="text" id="accSearchInput" placeholder="Rechercher nom, ticket..." style="height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:12.5px; min-width:200px;">
+                    </div>
+                    <table class="light-table">
+                        <thead>
+                            <tr>
+                                <th>Rang</th>
+                                <th>Ticket</th>
+                                <th>Patient</th>
+                                <th>Priorité</th>
+                                <th>Attente</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accQueueBody"></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <!-- Onglet 2 : Rendez-vous & Check-in -->
+            <section id="tab-rdv" class="data-table-wrap" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                    <strong style="font-size:16px;">Rendez-vous du cabinet & Enregistrement à l'arrivée</strong>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="text" id="accRdvSearch" placeholder="Code RDV ou nom..." style="height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:12.5px;">
+                        <button class="btn sm" id="accNewRdvBtn2">+ Nouveau RDV</button>
+                    </div>
+                </div>
+                <table class="light-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Patient</th>
+                            <th>Médecin</th>
+                            <th>Créneau</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accRdvBody"></tbody>
+                </table>
+            </section>
+
+            <!-- Onglet 3 : État des salles -->
+            <section id="tab-rooms" class="data-table-wrap" style="display:none;">
+                <strong style="font-size:16px; display:block; margin-bottom:12px;">Disponibilité des salles & médecins</strong>
+                <table class="light-table">
+                    <thead>
+                        <tr>
+                            <th>Salle</th>
+                            <th>Médecin</th>
+                            <th>Spécialité</th>
+                            <th>Patient en cours</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accRoomsBody"></tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- Colonne droite : Panneau synthèse & Check-in express -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <aside class="detail">
+                <div class="dh" style="justify-content: space-between;">
+                    <div>
+                        <small>Dernier appel diffusé</small>
+                        <h3 id="accLiveTicket">—</h3>
+                        <span class="pill" id="accLiveDesk">Salle —</span>
+                    </div>
+                    <div>
+                        <small>Médecin</small>
+                        <b id="accLiveDoctor">—</b>
+                    </div>
+                </div>
+
+                <div class="tiles" id="accDesksBoard"></div>
+
+                <div class="dfoot">
+                    <div class="stats">
+                        <div>
+                            <small>File générale</small>
+                            <b id="accStatWaiting">0</b>
+                        </div>
+                        <div>
+                            <small>Attente moy.</small>
+                            <b id="accStatAvg">0 min</b>
+                        </div>
+                        <div>
+                            <small>Servis ce jour</small>
+                            <b id="accStatServed">0</b>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="card">
+                <div class="ch">
+                    <span>Check-in express (Patient avec RDV)</span>
+                    <span class="tag on" id="accPendingRdvBadge">0 en attente</span>
+                </div>
+                <form id="accQuickCheckinForm" style="display:flex; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="accQuickCheckinCode" placeholder="Code ex : RDV-104" required style="flex:1; height:38px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit;">
+                    <button type="submit" class="btn sm" style="height:38px;">Check-in</button>
+                </form>
+                <div id="accUpcomingRdvList" class="form-grid"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Nouveau RDV depuis l'accueil -->
+<div class="modal-backdrop" id="accRdvModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h2>Planifier un rendez-vous</h2>
+            <button class="icon-close" id="closeAccRdvModal">✕</button>
+        </div>
+        <form id="accRdvForm" class="form-grid">
+            <div class="form-row-2">
+                <div class="field">
+                    <label for="arPatient">Patient *</label>
+                    <input type="text" id="arPatient" placeholder="Ex : Salma Idrissi" required>
+                </div>
+                <div class="field">
+                    <label for="arPhone">Téléphone</label>
+                    <input type="text" id="arPhone" placeholder="0661-000000">
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="field">
+                    <label for="arService">Orientation</label>
+                    <select id="arService" required></select>
+                </div>
+                <div class="field">
+                    <label for="arDoctor">Médecin</label>
+                    <select id="arDoctor" required></select>
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="field">
+                    <label for="arDate">Date</label>
+                    <input type="date" id="arDate" required>
+                </div>
+                <div class="field">
+                    <label for="arSlot">Créneau</label>
+                    <select id="arSlot">
+                        <option value="09:00">09:00</option>
+                        <option value="09:30">09:30</option>
+                        <option value="10:00">10:00</option>
+                        <option value="10:30">10:30</option>
+                        <option value="11:00">11:00</option>
+                        <option value="11:30">11:30</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                        <option value="15:00">15:00</option>
+                        <option value="15:30">15:30</option>
+                        <option value="16:00">16:00</option>
+                        <option value="16:30">16:30</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="arMotif">Motif</label>
+                <input type="text" id="arMotif" placeholder="Ex : Consultation médicale">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" id="cancelAccRdvModal">Annuler</button>
+                <button type="submit" class="btn">Enregistrer le RDV</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/accueil.js"></script>
+</body>
+</html>

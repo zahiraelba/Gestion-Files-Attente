@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendo Médical – Espace Médecin & Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <b>Attendo Médical</b>
+                <small>Poste Médecin & Consultation</small>
+            </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px; margin: 0 auto; flex-wrap:wrap;">
+            <select id="deskSelect" aria-label="Salle de consultation"></select>
+            <select id="deskStateSelect" aria-label="Statut de la salle" style="min-width:160px;">
+                <option value="on">En consultation</option>
+                <option value="pause">En pause</option>
+                <option value="off">Fermée</option>
+            </select>
+        </div>
+
+        <div class="user">
+            <div>
+                <b id="agentName">Médecin</b>
+                <span id="agentSpec">Cabinet médical</span>
+            </div>
+            <span class="av" id="agentAv">MD</span>
+        </div>
+    </div>
+
+    <div class="portal-bar">
+        <a class="portal-link" href="/">Borne Patient & RDV</a>
+        <a class="portal-link" href="/views/visiteur.html">Espace Visiteur</a>
+        <a class="portal-link" href="/views/accueil.html">Agent d'Accueil</a>
+        <a class="portal-link" href="/views/display.html">Écran Salle d'Attente</a>
+        <a class="portal-link active" href="/views/agent.html">Espace Médecin</a>
+        <a class="portal-link" href="/views/admin.html">Administration</a>
+        <a class="portal-link" href="/views/login.html" id="authLink">Connexion</a>
+    </div>
+
+    <header>
+        <div class="ttl">
+            <span class="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <div>
+                <h1 id="deskHeader">Salle 1</h1>
+                <p class="sub" id="clock"></p>
+            </div>
+        </div>
+
+        <div class="tools">
+            <button class="btn ghost" id="themeBtn">Mode sombre</button>
+            <button class="btn" id="callNextBtn">Appeler le suivant</button>
+        </div>
+    </header>
+
+    <div class="split-grid">
+        <!-- Colonne gauche : patient en cours + file d'attente -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="detail">
+                <div class="dh" id="currentPatientHead"></div>
+
+                <div style="background:rgba(255,255,255,.14); border-radius:14px; padding:16px;" id="currentPatientBody">
+                    Aucun patient en consultation actuellement.
+                </div>
+
+                <div class="dfoot">
+                    <div class="stats" id="agentStats"></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn white sm" id="recallBtn">Rappeler</button>
+                        <button class="btn ok sm" id="completeBtn">Terminer</button>
+                        <button class="btn danger sm" id="absentBtn">Absent</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table-wrap">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+                    <strong style="font-size:15px;">File d'attente</strong>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn sm" id="filterAllBtn">File générale (Tous)</button>
+                        <button class="btn ghost sm" id="filterMineBtn">Ma spécialité</button>
+                    </div>
+                </div>
+                <table class="light-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Patient</th>
+                            <th>Motif</th>
+                            <th>Attente</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agentQueueBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Colonne droite : Rendez-vous du jour -->
+        <div class="data-table-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <strong style="font-size:15px;">Rendez-vous prévus (Médecin / Cabinet)</strong>
+                <span class="tag violet" id="rdvCountBadge">0</span>
+            </div>
+            <div id="agentRdvList" class="form-grid"></div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/agent.js"></script>
+</body>
+</html>

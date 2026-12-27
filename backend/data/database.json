@@ -1,0 +1,547 @@
+{
+  "settings": {
+    "clinicName": "Cabinet Médical Attendo",
+    "location": "Clinique Guéliz",
+    "avgServiceMinutes": 12,
+    "openingHours": "08:00 - 18:00"
+  },
+  "services": [
+    {
+      "id": "G",
+      "name": "File Générale",
+      "color": "#5B47F5",
+      "description": "Accueil commun — premier médecin ou salle disponible"
+    },
+    {
+      "id": "A",
+      "name": "Médecine Générale",
+      "color": "#5B47F5",
+      "description": "Consultations générales, bilans, renouvellements"
+    },
+    {
+      "id": "B",
+      "name": "Pédiatrie",
+      "color": "#1F9D6B",
+      "description": "Suivi pédiatrique, vaccinations, urgences enfant"
+    },
+    {
+      "id": "C",
+      "name": "Cardiologie",
+      "color": "#E09A2B",
+      "description": "ECG, tension artérielle, suivi cardiaque"
+    },
+    {
+      "id": "D",
+      "name": "Soins & Prélèvements",
+      "color": "#E5484D",
+      "description": "Pansements, injections, bilans sanguins"
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc-1",
+      "name": "Dr. Salma Benali",
+      "shortName": "Dr. Salma B.",
+      "serviceId": "A",
+      "deskNumber": 1,
+      "active": true,
+      "speciality": "Médecin généraliste"
+    },
+    {
+      "id": "doc-2",
+      "name": "Dr. Youssef El Amrani",
+      "shortName": "Dr. Youssef E.",
+      "serviceId": "C",
+      "deskNumber": 2,
+      "active": true,
+      "speciality": "Cardiologue"
+    },
+    {
+      "id": "doc-3",
+      "name": "Dr. Hind Mansouri",
+      "shortName": "Dr. Hind M.",
+      "serviceId": "B",
+      "deskNumber": 3,
+      "active": true,
+      "speciality": "Pédiatre"
+    },
+    {
+      "id": "doc-4",
+      "name": "Dr. Karim Alami",
+      "shortName": "Dr. Karim A.",
+      "serviceId": "D",
+      "deskNumber": 4,
+      "active": true,
+      "speciality": "Médecin & Soins"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-admin",
+      "username": "admin",
+      "passwordHash": "9b84ab5d45046bae34f033fd2f9f54ea8421650c2854e1a74a19f92badfdcd66",
+      "role": "admin",
+      "name": "Administrateur",
+      "initials": "AD",
+      "doctorId": null
+    },
+    {
+      "id": "u-salma",
+      "username": "dr.salma",
+      "passwordHash": "26765c474456ffdb8568acc7957ab47c6c2026b98ed66b1678f37b666a97766e",
+      "role": "agent",
+      "name": "Dr. Salma Benali",
+      "initials": "SB",
+      "doctorId": "doc-1"
+    },
+    {
+      "id": "u-youssef",
+      "username": "dr.youssef",
+      "passwordHash": "26765c474456ffdb8568acc7957ab47c6c2026b98ed66b1678f37b666a97766e",
+      "role": "agent",
+      "name": "Dr. Youssef El Amrani",
+      "initials": "YE",
+      "doctorId": "doc-2"
+    },
+    {
+      "id": "u-hind",
+      "username": "dr.hind",
+      "passwordHash": "26765c474456ffdb8568acc7957ab47c6c2026b98ed66b1678f37b666a97766e",
+      "role": "agent",
+      "name": "Dr. Hind Mansouri",
+      "initials": "HM",
+      "doctorId": "doc-3"
+    },
+    {
+      "id": "u-karim",
+      "username": "dr.karim",
+      "passwordHash": "26765c474456ffdb8568acc7957ab47c6c2026b98ed66b1678f37b666a97766e",
+      "role": "agent",
+      "name": "Dr. Karim Alami",
+      "initials": "KA",
+      "doctorId": "doc-4"
+    },
+    {
+      "id": "u-accueil",
+      "username": "accueil",
+      "passwordHash": "91ea1fd591b58c1fb236d016902238a087f857f3168a83b31441fd793ae0ffa8",
+      "role": "reception",
+      "name": "Agent d'Accueil",
+      "initials": "AC",
+      "doctorId": null
+    },
+    {
+      "id": "u-visiteur",
+      "username": "visiteur",
+      "passwordHash": "6f5f38f42ca077fe55ee047782689300047ec6e174f44e44756428c71b46fb20",
+      "role": "visiteur",
+      "name": "Visiteur",
+      "initials": "VS",
+      "doctorId": null
+    }
+  ],
+  "desks": [
+    {
+      "n": 1,
+      "label": "Salle 1",
+      "doctorId": "doc-1",
+      "agent": "Dr. Salma B.",
+      "serviceId": "A",
+      "state": "on",
+      "ticket": "A043",
+      "ticketPatient": "Amine Rahmani",
+      "calledAt": 1796986142957
+    },
+    {
+      "n": 2,
+      "label": "Salle 2",
+      "doctorId": "doc-2",
+      "agent": "Dr. Youssef E.",
+      "serviceId": "C",
+      "state": "on",
+      "ticket": "C008",
+      "ticketPatient": "Khadija M.",
+      "calledAt": 1796985175690
+    },
+    {
+      "n": 3,
+      "label": "Salle 3",
+      "doctorId": "doc-3",
+      "agent": "Dr. Hind M.",
+      "serviceId": "B",
+      "state": "pause",
+      "ticket": null,
+      "ticketPatient": null,
+      "calledAt": null
+    },
+    {
+      "n": 4,
+      "label": "Salle 4",
+      "doctorId": "doc-4",
+      "agent": "Dr. Karim A.",
+      "serviceId": "D",
+      "state": "on",
+      "ticket": "D004",
+      "ticketPatient": "Samira L.",
+      "calledAt": 1796985475690
+    },
+    {
+      "n": 5,
+      "label": "Salle 5",
+      "doctorId": null,
+      "agent": "—",
+      "serviceId": "A",
+      "state": "off",
+      "ticket": null,
+      "ticketPatient": null,
+      "calledAt": null
+    }
+  ],
+  "seq": {
+    "A": 46,
+    "B": 20,
+    "C": 10,
+    "D": 5,
+    "rdv": 105,
+    "G": 3
+  },
+  "tickets": [
+    {
+      "id": "A043",
+      "svc": "A",
+      "patientName": "Amine Rahmani",
+      "phone": "0661-234510",
+      "motif": "Fièvre et consultation générale",
+      "priority": "prioritaire",
+      "doctorId": "doc-1",
+      "reservationCode": "RDV-101",
+      "status": "called",
+      "createdAt": 1796984515690,
+      "calledAt": 1796986142957,
+      "servedAt": null,
+      "deskNumber": 1
+    },
+    {
+      "id": "B018",
+      "svc": "B",
+      "patientName": "Yasmine Kabbaj (Enfant)",
+      "phone": "0662-881234",
+      "motif": "Contrôle pédiatrique & vaccin",
+      "priority": "normal",
+      "doctorId": "doc-3",
+      "reservationCode": "RDV-102",
+      "status": "waiting",
+      "createdAt": 1796984755690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "A044",
+      "svc": "A",
+      "patientName": "Omar Tazi",
+      "phone": "0663-449012",
+      "motif": "Renouvellement ordonnance",
+      "priority": "normal",
+      "doctorId": "doc-1",
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1796984935690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "C009",
+      "svc": "C",
+      "patientName": "Zineb Lahlou",
+      "phone": "0664-775521",
+      "motif": "Bilan tension et ECG",
+      "priority": "prioritaire",
+      "doctorId": "doc-2",
+      "reservationCode": "RDV-103",
+      "status": "waiting",
+      "createdAt": 1796985055690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "D005",
+      "svc": "D",
+      "patientName": "Reda Mansour",
+      "phone": "0665-330099",
+      "motif": "Prise de sang à jeun",
+      "priority": "normal",
+      "doctorId": "doc-4",
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1796985175690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "A045",
+      "svc": "A",
+      "patientName": "Imane Sefrioui",
+      "phone": "0666-912045",
+      "motif": "Douleurs articulaires",
+      "priority": "normal",
+      "doctorId": null,
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1796985295690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "B019",
+      "svc": "B",
+      "patientName": "Hamza Berrada (Enfant)",
+      "phone": "0667-102938",
+      "motif": "Toux persistante",
+      "priority": "urgent",
+      "doctorId": "doc-3",
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1796985415690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "A046",
+      "svc": "A",
+      "patientName": "Salwa Darif",
+      "phone": "0668-554433",
+      "motif": "Certificat médical",
+      "priority": "normal",
+      "doctorId": null,
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1796985535690,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "G001",
+      "svc": "G",
+      "patientName": "Patient",
+      "phone": "",
+      "motif": "Accueil / Consultation générale",
+      "priority": "normal",
+      "doctorId": null,
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1797188643617,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "G002",
+      "svc": "G",
+      "patientName": "Patient",
+      "phone": "",
+      "motif": "Accueil / Consultation générale",
+      "priority": "normal",
+      "doctorId": null,
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1797188664726,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    },
+    {
+      "id": "G003",
+      "svc": "G",
+      "patientName": "Patient",
+      "phone": "",
+      "motif": "Accueil / Consultation générale",
+      "priority": "normal",
+      "doctorId": null,
+      "reservationCode": null,
+      "status": "waiting",
+      "createdAt": 1797444641745,
+      "calledAt": null,
+      "servedAt": null,
+      "deskNumber": null
+    }
+  ],
+  "reservations": [
+    {
+      "id": "r-101",
+      "code": "RDV-101",
+      "patientName": "Amine Rahmani",
+      "phone": "0661-234510",
+      "serviceId": "A",
+      "doctorId": "doc-1",
+      "date": "2026-12-11",
+      "timeSlot": "10:30",
+      "motif": "Fièvre et consultation générale",
+      "priority": "prioritaire",
+      "status": "checked_in",
+      "ticketId": "A043",
+      "createdAt": 1796978395690
+    },
+    {
+      "id": "r-102",
+      "code": "RDV-102",
+      "patientName": "Yasmine Kabbaj (Enfant)",
+      "phone": "0662-881234",
+      "serviceId": "B",
+      "doctorId": "doc-3",
+      "date": "2026-12-11",
+      "timeSlot": "11:00",
+      "motif": "Contrôle pédiatrique & vaccin",
+      "priority": "normal",
+      "status": "checked_in",
+      "ticketId": "B018",
+      "createdAt": 1796979895690
+    },
+    {
+      "id": "r-103",
+      "code": "RDV-103",
+      "patientName": "Zineb Lahlou",
+      "phone": "0664-775521",
+      "serviceId": "C",
+      "doctorId": "doc-2",
+      "date": "2026-12-11",
+      "timeSlot": "11:30",
+      "motif": "Bilan tension et ECG",
+      "priority": "prioritaire",
+      "status": "checked_in",
+      "ticketId": "C009",
+      "createdAt": 1796980795690
+    },
+    {
+      "id": "r-104",
+      "code": "RDV-104",
+      "patientName": "Nadia Kadiri",
+      "phone": "0669-221144",
+      "serviceId": "A",
+      "doctorId": "doc-1",
+      "date": "2026-12-11",
+      "timeSlot": "14:00",
+      "motif": "Suivi diabète",
+      "priority": "normal",
+      "status": "confirmed",
+      "ticketId": null,
+      "createdAt": 1796981995690
+    },
+    {
+      "id": "r-105",
+      "code": "RDV-105",
+      "patientName": "Leila Hassani",
+      "phone": "0670-998877",
+      "serviceId": "C",
+      "doctorId": "doc-2",
+      "date": "2026-12-11",
+      "timeSlot": "14:30",
+      "motif": "Consultation cardiologie annuelle",
+      "priority": "normal",
+      "status": "confirmed",
+      "ticketId": null,
+      "createdAt": 1796982895690
+    }
+  ],
+  "history": [
+    {
+      "id": "A041",
+      "svc": "A",
+      "patientName": "Mohamed Fassi",
+      "deskNumber": 1,
+      "doctorName": "Dr. Salma B.",
+      "status": "served",
+      "servedAt": 1796984695690,
+      "waitMinutes": 8,
+      "serviceMinutes": 11
+    },
+    {
+      "id": "C007",
+      "svc": "C",
+      "patientName": "Fatima Zohra",
+      "deskNumber": 2,
+      "doctorName": "Dr. Youssef E.",
+      "status": "served",
+      "servedAt": 1796984275690,
+      "waitMinutes": 12,
+      "serviceMinutes": 15
+    },
+    {
+      "id": "D003",
+      "svc": "D",
+      "patientName": "Mehdi Chraibi",
+      "deskNumber": 4,
+      "doctorName": "Dr. Karim A.",
+      "status": "served",
+      "servedAt": 1796983795690,
+      "waitMinutes": 5,
+      "serviceMinutes": 7
+    }
+  ],
+  "lastAnnouncement": {
+    "ticket": "A043",
+    "patientName": "Amine Rahmani",
+    "deskNumber": 1,
+    "deskLabel": "Salle 1",
+    "doctorName": "Dr. Salma B.",
+    "serviceId": "A",
+    "timestamp": 1796986142957
+  },
+  "stats": {
+    "servedToday": 42,
+    "absentToday": 2,
+    "totalServiceMinutes": 504,
+    "hourly": [
+      [
+        "8h",
+        4
+      ],
+      [
+        "9h",
+        8
+      ],
+      [
+        "10h",
+        11
+      ],
+      [
+        "11h",
+        9
+      ],
+      [
+        "12h",
+        4
+      ],
+      [
+        "13h",
+        2
+      ],
+      [
+        "14h",
+        3
+      ],
+      [
+        "15h",
+        1
+      ],
+      [
+        "16h",
+        0
+      ]
+    ],
+    "trend": [
+      9,
+      11,
+      10,
+      13,
+      12,
+      11
+    ]
+  }
+}

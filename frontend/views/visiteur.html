@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendo Médical – Espace Visiteur & Suivi en Direct</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <b id="visClinicName">Attendo Médical</b>
+                <small id="visClinicSub">Portail Visiteur · Suivi en temps réel</small>
+            </div>
+        </div>
+
+        <nav class="side" aria-label="Navigation visiteur" id="visTabs">
+            <button class="on" data-tab="track">Suivre mon ticket</button>
+            <button data-tab="queue">File générale en direct</button>
+            <button data-tab="info">Infos & Médecins</button>
+        </nav>
+
+        <div class="user">
+            <div>
+                <b id="visUserName">Visiteur</b>
+                <span id="visHours">08:00 - 18:00</span>
+            </div>
+            <span class="av" id="visUserAv">VS</span>
+        </div>
+    </div>
+
+    <div class="portal-bar">
+        <a class="portal-link" href="/">Borne Patient & RDV</a>
+        <a class="portal-link active" href="/views/visiteur.html">Espace Visiteur</a>
+        <a class="portal-link" href="/views/accueil.html">Agent d'Accueil</a>
+        <a class="portal-link" href="/views/display.html">Écran Salle d'Attente</a>
+        <a class="portal-link" href="/views/agent.html">Espace Médecin</a>
+        <a class="portal-link" href="/views/admin.html">Administration</a>
+        <a class="portal-link" href="/views/login.html" id="authLink">Connexion</a>
+    </div>
+
+    <header>
+        <div class="ttl">
+            <span class="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M8 5v3.2l2 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <div>
+                <h1>Suivi Visiteur & File d'Attente</h1>
+                <p class="sub" id="clock"></p>
+            </div>
+        </div>
+
+        <div class="tools">
+            <button class="btn ghost" id="themeBtn">Mode sombre</button>
+            <button class="btn" id="visQuickTicketBtn">+ Prendre un ticket</button>
+        </div>
+    </header>
+
+    <div class="split-grid">
+        <!-- Colonne gauche -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- Onglet 1 : Suivre mon ticket -->
+            <section id="tab-track" class="card">
+                <div class="ch">
+                    <span>Rechercher mon ticket ou mon code RDV</span>
+                    <span class="tag violet">Suivi en direct</span>
+                </div>
+
+                <form id="trackForm" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+                    <input type="text" id="trackInput" placeholder="Ex : B019, A044, G001 ou RDV-104" style="flex:1; min-width:200px; height:40px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit;">
+                    <button type="submit" class="btn">Suivre</button>
+                    <button type="button" class="btn ghost" id="clearTrackBtn" style="display:none;">Effacer</button>
+                </form>
+
+                <div id="trackResultBox">
+                    <div style="padding:18px; border-radius:16px; background:var(--chip); text-align:center; color:var(--muted);">
+                        Saisissez votre numéro de ticket (ou cliquez sur un ticket dans la file générale) pour suivre votre position et votre estimation d'attente en direct.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Onglet 2 : File générale en direct -->
+            <section id="tab-queue" class="data-table-wrap" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+                    <strong style="font-size:16px;">File d'attente générale en cours</strong>
+                    <span class="tag violet" id="visQueueBadge">0 en attente</span>
+                </div>
+                <table class="light-table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Ticket</th>
+                            <th>Orientation</th>
+                            <th>Priorité</th>
+                            <th>Attente</th>
+                            <th>Suivi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visQueueBody"></tbody>
+                </table>
+            </section>
+
+            <!-- Onglet 3 : Infos & Médecins -->
+            <section id="tab-info" class="card" style="display:none;">
+                <div class="ch">
+                    <span>Équipe médicale & Services du cabinet</span>
+                    <span class="tag on">Ouvert</span>
+                </div>
+                <div id="visDoctorsList" class="form-grid"></div>
+            </section>
+
+            <!-- Raccourci file générale toujours visible sous le suivi -->
+            <section id="visMiniQueueCard" class="data-table-wrap">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <strong style="font-size:15px;">Prochains passages (File générale)</strong>
+                    <span class="tag violet" id="visMiniBadge">0</span>
+                </div>
+                <div id="visMiniList" class="form-grid"></div>
+            </section>
+        </div>
+
+        <!-- Colonne droite : état en direct -->
+        <aside class="detail" style="min-height: 440px;">
+            <div class="dh" style="justify-content: space-between;">
+                <div>
+                    <small>Appel en cours</small>
+                    <h3 id="visHeroTicket">—</h3>
+                    <span class="pill" id="visHeroDesk">Salle —</span>
+                </div>
+                <div>
+                    <small>Médecin</small>
+                    <b id="visHeroDoctor">—</b>
+                </div>
+            </div>
+
+            <div class="tiles" id="visDesksBoard"></div>
+
+            <div class="dfoot">
+                <div class="stats">
+                    <div>
+                        <small>En file générale</small>
+                        <b id="visWaiting">0</b>
+                    </div>
+                    <div>
+                        <small>Attente moyenne</small>
+                        <b id="visWaitAvg">0 min</b>
+                    </div>
+                    <div>
+                        <small>Salles actives</small>
+                        <b id="visOpenDesks">0 / 0</b>
+                    </div>
+                </div>
+                <a class="btn white" style="display:inline-flex;align-items:center;text-decoration:none;" href="/">
+                    Borne complète
+                </a>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Modale ticket rapide visiteur -->
+<div class="modal-backdrop" id="visTicketModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h2>Prendre un ticket visiteur</h2>
+            <button class="icon-close" id="closeVisModal">✕</button>
+        </div>
+        <form id="visTicketForm" class="form-grid">
+            <div class="field">
+                <label for="vtName">Votre nom complet *</label>
+                <input type="text" id="vtName" placeholder="Ex : Nadia Bennani" required>
+            </div>
+            <div class="form-row-2">
+                <div class="field">
+                    <label for="vtService">Orientation</label>
+                    <select id="vtService"></select>
+                </div>
+                <div class="field">
+                    <label for="vtPriority">Situation</label>
+                    <select id="vtPriority">
+                        <option value="normal">Standard</option>
+                        <option value="prioritaire">Prioritaire</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="vtMotif">Motif (optionnel)</label>
+                <input type="text" id="vtMotif" placeholder="Ex : Consultation, renouvellement...">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" id="cancelVisModal">Annuler</button>
+                <button type="submit" class="btn">Obtenir mon ticket</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/visiteur.js"></script>
+</body>
+</html>

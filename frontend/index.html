@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendo Médical – Borne d'Accueil & Rendez-vous</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <b id="clinicTitle">Attendo Médical</b>
+                <small id="clinicSub">Borne d'accueil & Réservation médecin</small>
+            </div>
+        </div>
+
+        <nav class="side" aria-label="Mode borne" id="kioskTabs">
+            <button class="on" data-tab="walkin">Sans rendez-vous (Ticket)</button>
+            <button data-tab="book">Réserver un médecin</button>
+            <button data-tab="checkin">J'ai déjà un RDV</button>
+        </nav>
+
+        <div class="tools">
+            <button class="btn ghost sm" id="themeBtn">Mode sombre</button>
+        </div>
+    </div>
+
+    <div class="portal-bar">
+        <a class="portal-link active" href="/">Borne Patient & RDV</a>
+        <a class="portal-link" href="/views/visiteur.html">Espace Visiteur</a>
+        <a class="portal-link" href="/views/accueil.html">Agent d'Accueil</a>
+        <a class="portal-link" href="/views/display.html">Écran Salle d'Attente</a>
+        <a class="portal-link" href="/views/agent.html">Espace Médecin</a>
+        <a class="portal-link" href="/views/admin.html">Administration</a>
+        <a class="portal-link" href="/views/login.html">Connexion</a>
+    </div>
+
+    <header>
+        <div class="ttl">
+            <span class="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <div>
+                <h1 id="pageTitle">Accueil des patients</h1>
+                <p class="sub" id="clock"></p>
+            </div>
+        </div>
+    </header>
+
+    <div class="split-grid">
+        <!-- Colonne gauche : actions patient -->
+        <div>
+            <!-- 1. Sans rendez-vous -->
+            <section id="tab-walkin" class="card">
+                <div class="ch">
+                    <span>File d'attente générale – Prendre un ticket</span>
+                    <span class="tag violet">File commune</span>
+                </div>
+
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="field">
+                        <label for="walkinName">Nom complet du patient</label>
+                        <input type="text" id="walkinName" placeholder="Ex : Sara Bennani">
+                    </div>
+                    <div class="field">
+                        <label for="walkinPriority">Priorité médicale</label>
+                        <select id="walkinPriority">
+                            <option value="normal">Consultation standard</option>
+                            <option value="prioritaire">Prioritaire (Âgé / Enceinte / Mobilité réduite)</option>
+                            <option value="urgent">Urgence médicale</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-bottom: 16px;">
+                    <label for="walkinMotif">Motif de visite (optionnel)</label>
+                    <input type="text" id="walkinMotif" placeholder="Ex : Fièvre, renouvellement ordonnance, bilan...">
+                </div>
+
+                <button type="button" class="btn" id="quickGeneralTicketBtn" style="width:100%; height:48px; font-size:15px; margin-bottom:16px;">
+                    Prendre un ticket (File générale)
+                </button>
+
+                <div class="ch" style="margin-bottom: 10px;">
+                    <span>Ou préciser une orientation (optionnel · appelé par toute salle libre)</span>
+                </div>
+                <div class="service-cards" id="serviceGrid"></div>
+            </section>
+
+            <!-- 2. Réserver un médecin -->
+            <section id="tab-book" class="card" style="display:none;">
+                <div class="ch">
+                    <span>Prendre rendez-vous avec un médecin</span>
+                    <span class="tag on">Créneaux en direct</span>
+                </div>
+
+                <form id="bookForm" class="form-grid">
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="bookService">Spécialité</label>
+                            <select id="bookService" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="bookDoctor">Médecin</label>
+                            <select id="bookDoctor" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="bookDate">Date du rendez-vous</label>
+                            <input type="date" id="bookDate" required>
+                        </div>
+                        <div class="field">
+                            <label for="bookPriority">Type de passage</label>
+                            <select id="bookPriority">
+                                <option value="normal">Normal (RDV prioritaire à l'arrivée)</option>
+                                <option value="prioritaire">Prioritaire</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Choisissez un créneau horaire disponible</label>
+                        <div class="slot-grid" id="slotGrid"></div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="bookName">Nom du patient *</label>
+                            <input type="text" id="bookName" placeholder="Ex : Karim Benjelloun" required>
+                        </div>
+                        <div class="field">
+                            <label for="bookPhone">Téléphone</label>
+                            <input type="tel" id="bookPhone" placeholder="0661-000000">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="bookMotif">Motif de consultation</label>
+                        <input type="text" id="bookMotif" placeholder="Ex : Consultation de suivi, bilan cardiaque...">
+                    </div>
+
+                    <button type="submit" class="btn">Confirmer la réservation</button>
+                </form>
+            </section>
+
+            <!-- 3. Check-in avec code RDV -->
+            <section id="tab-checkin" class="card" style="display:none;">
+                <div class="ch">
+                    <span>Enregistrement à l'arrivée (Patient avec RDV)</span>
+                    <span class="tag violet">File prioritaire</span>
+                </div>
+
+                <form id="checkinForm" class="form-grid" style="margin-bottom: 18px;">
+                    <div class="field">
+                        <label for="checkinCode">Entrez votre code de réservation (ex : RDV-104)</label>
+                        <div style="display:flex; gap:10px;">
+                            <input type="text" id="checkinCode" placeholder="RDV-104" required>
+                            <button type="submit" class="btn">Valider mon arrivée</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="ch">
+                    <span>Rendez-vous confirmés du jour (cliquez pour enregistrer)</span>
+                </div>
+                <div id="todayRdvList" class="form-grid"></div>
+            </section>
+        </div>
+
+        <!-- Colonne droite : état en direct -->
+        <aside class="detail" style="min-height: 420px;">
+            <div class="dh" style="justify-content: space-between;">
+                <div>
+                    <small>En cours d'appel</small>
+                    <h3 id="liveTicket">—</h3>
+                    <span class="pill" id="liveDesk">Salle —</span>
+                </div>
+                <div>
+                    <small>Médecin</small>
+                    <b id="liveDoctor">—</b>
+                </div>
+            </div>
+
+            <div class="tiles" id="liveDesksBoard"></div>
+
+            <div>
+                <div style="font-size:11.5px; color:#D5D0FF; font-weight:700; margin-bottom:8px;">PROCHAINS EN FILE GÉNÉRALE</div>
+                <div id="liveGeneralQueue" style="display:grid; gap:6px;"></div>
+            </div>
+
+            <div class="dfoot">
+                <div class="stats">
+                    <div>
+                        <small>Patients en attente</small>
+                        <b id="liveWaiting">0</b>
+                    </div>
+                    <div>
+                        <small>Attente estimée</small>
+                        <b id="liveWaitAvg">0 min</b>
+                    </div>
+                    <div>
+                        <small>Salles ouvertes</small>
+                        <b id="liveOpenDesks">0 / 0</b>
+                    </div>
+                </div>
+                <a class="btn white" style="display:inline-flex;align-items:center;text-decoration:none;" href="/views/display.html">
+                    Ouvrir l'écran TV
+                </a>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Modale confirmation ticket / RDV -->
+<div class="modal-backdrop" id="resultModal">
+    <div class="modal-box" style="text-align:center;">
+        <div class="modal-head">
+            <h2 id="modalTitle">Votre ticket est prêt</h2>
+            <button class="icon-close" id="closeResultModal" aria-label="Fermer">✕</button>
+        </div>
+        <p id="modalSubtitle" style="color:var(--muted); margin-bottom:10px;"></p>
+        <div id="modalBigCode" style="font-size:64px; font-weight:800; color:var(--violet); line-height:1.1; margin:14px 0;">A001</div>
+        <div id="modalDetails" style="background:var(--chip); padding:14px; border-radius:14px; font-size:13px; margin-bottom:16px;"></div>
+        <button class="btn" style="width:100%;" id="modalOkBtn">Terminer</button>
+    </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/kiosk.js"></script>
+</body>
+</html>
